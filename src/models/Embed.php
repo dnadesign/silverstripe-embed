@@ -117,8 +117,8 @@ class Embed extends DataObject
      * Renders an HTML anchor tag for this link
      * @return HTML
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
-        return $this->Embed;
+        return (string) $this->Embed;
     }
 }

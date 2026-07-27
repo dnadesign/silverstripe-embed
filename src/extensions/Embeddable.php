@@ -10,14 +10,15 @@ use SilverStripe\Assets\Folder;
 use SilverStripe\Assets\Image;
 use SilverStripe\Assets\Storage\AssetStore;
 use SilverStripe\Core\Convert;
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ReadonlyField;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\ORM\DataExtension;
+use SilverStripe\Forms\Validation\CompositeValidator;
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\ORM\ValidationResult;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 use SilverStripe\View\SSViewer;
@@ -28,7 +29,7 @@ use SilverStripe\View\SSViewer;
  * @package silverstripe
  * @subpackage mysite
  */
-class Embeddable extends DataExtension
+class Embeddable extends Extension
 {
     /**
      * Database fields
@@ -149,12 +150,12 @@ class Embeddable extends DataExtension
         return $fields;
     }
 
-    public function getCMSValidator()
+    public function updateCMSCompositeValidator(CompositeValidator $compositeValidator)
     {
-        return RequiredFields::create(
+        $compositeValidator->addValidator(RequiredFieldsValidator::create(
             'EmbedSourceURL',
             'EmbedImage'
-        );
+        ));
     }
 
     /**
