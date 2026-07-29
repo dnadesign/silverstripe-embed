@@ -17,7 +17,7 @@
   "homepage": "http://github.com/dnadesign/silverstripe-embed",
   "require": {
     "silverstripe/framework": "^6.0",
-    "gorriecoe/silverstripe-htmltag": "dev-ss6_upgrade"
+    "gorriecoe/silverstripe-htmltag": "dev-master"
   },
   "repositories": [
     {

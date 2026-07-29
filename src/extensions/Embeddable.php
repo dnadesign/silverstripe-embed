@@ -340,11 +340,10 @@ class Embeddable extends Extension
                 $html = HTMLTag::create($title, 'a')->setAttribute('href', $sourceURL);
                 break;
             case 'photo':
-                $html = HTMLTag::create($sourceURL, 'img')->setAttribute([
-                    'width' => $this->Width,
-                    'height' => $this->Height,
-                    'alt' => $title
-                ]);
+                $html = HTMLTag::create($sourceURL, 'img')
+                    ->setAttribute('width', $this->Width)
+                    ->setAttribute('height', $this->Height)
+                    ->setAttribute('alt', $title);
                 break;
         }
         return $html->setClass($class);
